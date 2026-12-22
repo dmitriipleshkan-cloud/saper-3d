@@ -60,3 +60,9 @@ dialog p{margin:10px 0}dialog input{width:100%;font:600 16px var(--text);padding
 }
 @media(max-height:520px) and (min-width:701px){#hud{inset:8px 12px auto}.cnt{height:42px;font-size:22px}.ico{width:42px;height:42px;min-height:0}.mode{min-height:78px;padding:9px 16px}#menu{gap:10px;padding-bottom:12px}nav button{min-height:40px}#end{padding:12px 18px 16px;bottom:10px}#tool{left:auto;right:12px;transform:none;flex-direction:column}#tool button{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){#menu,#end,#tip{animation:none}}
+
+/* на телефоне внизу панель инструментов: кнопка вида встаёт над ней */
+body.touch #b-cam{bottom:calc(96px + env(safe-area-inset-bottom))}
+#tip{width:max-content}
+body.touch:has(#b-cam:not([hidden])) #tip{bottom:calc(160px + env(safe-area-inset-bottom))}
+@media(max-height:520px) and (min-width:701px){body.touch #b-cam{right:auto;left:12px;bottom:14px}body.touch #tip,body.touch:has(#b-cam:not([hidden])) #tip{bottom:16px;max-width:min(430px,50vw)}}
