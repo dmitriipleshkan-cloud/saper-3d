@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Сапёр 3D</title>
+<meta name="claude:search" content="A realistic 3D minesweeper game in the browser. The player digs grass tiles on a sunny tropical island, finds sand and glossy numbers underneath, plants red flags on naval mines and sees fireworks on a win or a chain of explosions on a loss. Boards never need guessing. Classic Minesweeper with three sizes, a daily board, hints, day, sunset and night light, and challenge links. In Russian (сапёр).">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f8fa6">
+<meta name="description" content="Сапёр в 3D на солнечном острове. Угадывать не нужно: любое поле решается логикой.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сапёр 3D">
+<meta property="og:description" content="Сапёр на солнечном острове. Угадывать не нужно: любое поле решается логикой.">
+<meta property="og:url" content="https://dmitriipleshkan-cloud.github.io/saper-3d/">
+<meta property="og:image" content="https://dmitriipleshkan-cloud.github.io/saper-3d/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/rubik-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="c" aria-label="Поле сапёра"></canvas>
+
+<div id="load" role="status"><p class="logo">Сапёр</p><div class="bar"><i id="bar"></i></div><p id="loadtext">Насыпаем остров</p></div>
+
+<header id="hud" hidden>
+  <div class="grp"><button id="b-menu" class="ico" title="В меню" aria-label="В меню"></button><button id="b-new" class="ico" title="Новое поле (N)" aria-label="Новое поле"></button></div>
+  <div id="score"><span class="cnt" title="Осталось мин"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5v19" stroke="#0c2c4d" stroke-width="2.4" stroke-linecap="round"/><path d="M8 3.6c4-2 6.400 2 11 .2v8.200c-4.600 1.800-7-2.200-11-.2z" fill="#f5331f"/></svg><b id="n-mines">0</b></span><span class="cnt" title="Время"><svg viewBox="0 0 24 24" fill="none" stroke="#0c2c4d" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.500" r="8"/><path d="M12 9v4.700l3 1.800M9.500 2.500h5"/></svg><b id="n-time">0:00</b></span></div>
+  <div class="grp"><button id="b-hint" class="ico" title="Подсказка (H)" aria-label="Подсказка"></button><button id="b-sky" class="ico" title="День, закат, ночь (T)" aria-label="Время суток"></button><button id="b-snd" class="ico" title="Звук (M)" aria-label="Звук"></button></div>
+</header>
+
+<div id="target" hidden></div>
+<button id="b-cam" class="pill" hidden>Вернуть вид</button>
+<div id="tool" role="group" aria-label="Что делает касание" hidden><button id="t-dig" aria-pressed="true"><span></span>Копать</button><button id="t-flag" aria-pressed="false"><span></span>Флажок</button></div>
+<div id="tip" role="status" hidden></div>
+
+<main id="menu" hidden>
+  <h1>Сапёр</h1>
+  <div id="dare" hidden><p id="dare-t"></p><button id="b-dare" class="big red">Принять вызов</button></div>
+  <div id="modes"></div>
+  <nav><button id="b-day" class="wide"></button><button id="b-help" class="wide">Как играть</button><button id="b-gfx" class="wide"></button><button id="m-sky" class="ico" aria-label="Время суток" title="День, закат, ночь"></button><button id="m-snd" class="ico" aria-label="Звук" title="Звук"></button></nav>
+</main>
+
+<section id="end" hidden aria-live="polite">
+  <div class="face"><h2 id="e-title"></h2><p id="e-sub"></p></div>
+  <dl id="e-stats"></dl>
+  <div class="acts"><button id="e-again" class="big red">Ещё раз</button><button id="e-cont" class="big">Продолжить без рекорда</button><button id="e-share" class="big yel">Вызвать друга</button><button id="e-menu" class="big">В меню</button></div>
+</section>
+
+<dialog id="help"><h2>Как играть</h2>
+  <ul id="rules"></ul>
+  <button id="h-ok" class="big red">Понятно</button>
+</dialog>
+<dialog id="share"><h2>Вызов другу</h2><p>Друг получит точно такое же поле. Отправьте ему эту ссылку:</p><input id="s-url" type="text" readonly aria-label="Ссылка на вызов"><div class="acts"><button id="s-copy" class="big red">Скопировать</button><button id="s-close" class="big">Закрыть</button></div></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
